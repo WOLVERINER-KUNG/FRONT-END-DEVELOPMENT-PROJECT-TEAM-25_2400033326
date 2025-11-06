@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CitizenConnect - Bridging Communities and Government</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-handshake"></i>
+                <span>CitizenConnect</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#issues" class="nav-link" data-section="issues">
+                    <i class="fas fa-exclamation-circle"></i> Issues
+                </a>
+                <a href="#politicians" class="nav-link" data-section="politicians">
+                    <i class="fas fa-users"></i> Representatives
+                </a>
+                <a href="#updates" class="nav-link" data-section="updates">
+                    <i class="fas fa-bell"></i> Updates
+                </a>
+                <a href="#profile" class="nav-link" data-section="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-login" id="loginBtn">Login</button>
+                <button class="btn-signup" id="signupBtn">Sign Up</button>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span class="user-name" id="userName">John Doe</span>
+                    <button class="btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLogin">&times;</span>
+            <h2>Login to CitizenConnect</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Login as:</label>
+                    <select id="userRole" required>
+                        <option value="">Select Role</option>
+                        <option value="citizen">Citizen</option>
+                        <option value="politician">Politician</option>
+                        <option value="admin">Admin</option>
+                        <option value="moderator">Moderator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeSignup">&times;</span>
+            <h2>Join CitizenConnect</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupRole">Register as:</label>
+                    <select id="signupRole" required>
+                        <option value="">Select Role</option>
+                        <option value="citizen">Citizen</option>
+                        <option value="politician">Politician</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupLocation">Location:</label>
+                    <input type="text" id="signupLocation" placeholder="City, State" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="hero-section">
+                <h1>Welcome to CitizenConnect</h1>
+                <p>Empowering citizens to engage with their elected representatives for transparent and responsive governance.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalIssues">1,247</span>
+                        <span class="stat-label">Issues Reported</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="resolvedIssues">892</span>
+                        <span class="stat-label">Issues Resolved</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="activePoliticians">156</span>
+                        <span class="stat-label">Active Representatives</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-text">New issue reported: Road maintenance on Main St</span>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-text">Issue resolved: Street lighting fixed</span>
+                                <span class="activity-time">5 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-text">Mayor Johnson responded to healthcare concern</span>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-fire"></i> Trending Issues</h3>
+                    <div class="trending-list">
+                        <div class="trending-item">
+                            <span class="trending-title">Public Transportation Delays</span>
+                            <span class="trending-count">142 reports</span>
+                        </div>
+                        <div class="trending-item">
+                            <span class="trending-title">Waste Management Issues</span>
+                            <span class="trending-count">89 reports</span>
+                        </div>
+                        <div class="trending-item">
+                            <span class="trending-title">Road Infrastructure</span>
+                            <span class="trending-count">76 reports</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Issues Section -->
+        <section id="issues" class="content-section">
+            <div class="section-header">
+                <h2>Community Issues</h2>
+                <button class="btn-primary" id="reportIssueBtn">
+                    <i class="fas fa-plus"></i> Report New Issue
+                </button>
+            </div>
+
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="infrastructure">Infrastructure</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="education">Education</option>
+                    <option value="environment">Environment</option>
+                    <option value="safety">Public Safety</option>
+                    <option value="transport">Transportation</option>
+                </select>
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="open">Open</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+                <input type="text" id="searchIssues" placeholder="Search issues...">
+            </div>
+
+            <div class="issues-grid" id="issuesGrid">
+                <div class="issue-card" data-category="infrastructure" data-status="open">
+                    <div class="issue-header">
+                        <span class="issue-category infrastructure">Infrastructure</span>
+                        <span class="issue-status open">Open</span>
+                    </div>
+                    <h3 class="issue-title">Pothole on Main Street causing traffic issues</h3>
+                    <p class="issue-description">Large pothole near intersection causing vehicle damage and traffic congestion during rush hours.</p>
+                    <div class="issue-meta">
+                        <span class="issue-author">Reported by: Sarah Johnson</span>
+                        <span class="issue-date">3 days ago</span>
+                        <span class="issue-votes">👍 24 | 💬 8</span>
+                    </div>
+                    <div class="issue-actions">
+                        <button class="btn-secondary vote-btn">Support</button>
+                        <button class="btn-secondary comment-btn">Comment</button>
+                        <button class="btn-secondary share-btn">Share</button>
+                    </div>
+                </div>
+
+                <div class="issue-card" data-category="healthcare" data-status="in-progress">
+                    <div class="issue-header">
+                        <span class="issue-category healthcare">Healthcare</span>
+                        <span class="issue-status in-progress">In Progress</span>
+                    </div>
+                    <h3 class="issue-title">Long wait times at Community Health Center</h3>
+                    <p class="issue-description">Patients experiencing 3-4 hour wait times for basic consultations. Need more staff and resources.</p>
+                    <div class="issue-meta">
+                        <span class="issue-author">Reported by: Michael Chen</span>
+                        <span class="issue-date">1 week ago</span>
+                        <span class="issue-votes">👍 67 | 💬 23</span>
+                    </div>
+                    <div class="issue-actions">
+                        <button class="btn-secondary vote-btn">Support</button>
+                        <button class="btn-secondary comment-btn">Comment</button>
+                        <button class="btn-secondary share-btn">Share</button>
+                    </div>
+                    <div class="politician-response">
+                        <strong>Response from Council Member Davis:</strong>
+                        <p>"We're working with the health department to address staffing issues. New hiring process started this week."</p>
+                    </div>
+                </div>
+
+                <div class="issue-card" data-category="environment" data-status="resolved">
+                    <div class="issue-header">
+                        <span class="issue-category environment">Environment</span>
+                        <span class="issue-status resolved">Resolved</span>
+                    </div>
+                    <h3 class="issue-title">Illegal dumping in Riverside Park</h3>
+                    <p class="issue-description">Construction waste and household items dumped near the river trail entrance.</p>
+                    <div class="issue-meta">
+                        <span class="issue-author">Reported by: Environmental Group</span>
+                        <span class="issue-date">2 weeks ago</span>
+                        <span class="issue-votes">👍 89 | 💬 15</span>
+                    </div>
+                    <div class="resolution-note">
+                        <strong>Resolution:</strong> Cleanup completed and additional monitoring cameras installed.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Politicians Section -->
+        <section id="politicians" class="content-section">
+            <div class="section-header">
+                <h2>Your Representatives</h2>
+                <input type="text" id="searchPoliticians" placeholder="Search representatives...">
+            </div>
+
+            <div class="politicians-grid" id="politiciansGrid">
+                <div class="politician-card">
+                    <div class="politician-avatar">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSIjNjY2NiIvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjAgNzBjMC0xNiAxMy00MyAzMC00M3MzMCAyNyAzMCA0MyIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" alt="Mayor Johnson">
+                    </div>
+                    <div class="politician-info">
+                        <h3>Mayor Robert Johnson</h3>
+                        <p class="politician-title">Mayor of Springfield</p>
+                        <p class="politician-party">Democratic Party</p>
+                        <div class="politician-stats">
+                            <span>📧 142 messages</span>
+                            <span>⭐ 4.2 rating</span>
+                            <span>🗣️ 89% response rate</span>
+                        </div>
+                    </div>
+                    <div class="politician-actions">
+                        <button class="btn-primary message-btn">Send Message</button>
+                        <button class="btn-secondary follow-btn">Follow</button>
+                    </div>
+                </div>
+
+                <div class="politician-card">
+                    <div class="politician-avatar">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSIjNjY2NiIvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjAgNzBjMC0xNiAxMy00MyAzMC00M3MzMCAyNyAzMCA0MyIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" alt="Council Member Davis">
+                    </div>
+                    <div class="politician-info">
+                        <h3>Sarah Davis</h3>
+                        <p class="politician-title">City Council Member - District 3</p>
+                        <p class="politician-party">Independent</p>
+                        <div class="politician-stats">
+                            <span>📧 98 messages</span>
+                            <span>⭐ 4.7 rating</span>
+                            <span>🗣️ 95% response rate</span>
+                        </div>
+                    </div>
+                    <div class="politician-actions">
+                        <button class="btn-primary message-btn">Send Message</button>
+                        <button class="btn-secondary follow-btn">Follow</button>
+                    </div>
+                </div>
+
+                <div class="politician-card">
+                    <div class="politician-avatar">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSIjNjY2NiIvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjAgNzBjMC0xNiAxMy00MyAzMC00M3MzMCAyNyAzMCA0MyIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" alt="Rep. Martinez">
+                    </div>
+                    <div class="politician-info">
+                        <h3>Carlos Martinez</h3>
+                        <p class="politician-title">State Representative</p>
+                        <p class="politician-party">Republican Party</p>
+                        <div class="politician-stats">
+                            <span>📧 76 messages</span>
+                            <span>⭐ 3.9 rating</span>
+                            <span>🗣️ 78% response rate</span>
+                        </div>
+                    </div>
+                    <div class="politician-actions">
+                        <button class="btn-primary message-btn">Send Message</button>
+                        <button class="btn-secondary follow-btn">Follow</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Updates Section -->
+        <section id="updates" class="content-section">
+            <div class="section-header">
+                <h2>Latest Updates</h2>
+                <div class="update-filters">
+                    <button class="filter-btn active" data-filter="all">All Updates</button>
+                    <button class="filter-btn" data-filter="policy">Policy</button>
+                    <button class="filter-btn" data-filter="events">Events</button>
+                    <button class="filter-btn" data-filter="announcements">Announcements</button>
+                </div>
+            </div>
+
+            <div class="updates-list" id="updatesList">
+                <div class="update-item" data-type="policy">
+                    <div class="update-header">
+                        <span class="update-type policy">Policy Update</span>
+                        <span class="update-date">Today, 2:30 PM</span>
+                    </div>
+                    <h3>New Public Transportation Initiative</h3>
+                    <p>City Council approved $2.5M budget for expanding bus routes and improving accessibility features across all public transportation.</p>
+                    <div class="update-author">
+                        <strong>From: Mayor Robert Johnson</strong>
+                    </div>
+                    <div class="update-actions">
+                        <button class="btn-secondary like-btn">👍 Like (34)</button>
+                        <button class="btn-secondary comment-btn">💬 Comment (12)</button>
+                    </div>
+                </div>
+
+                <div class="update-item" data-type="events">
+                    <div class="update-header">
+                        <span class="update-type events">Upcoming Event</span>
+                        <span class="update-date">Tomorrow, 6:00 PM</span>
+                    </div>
+                    <h3>Town Hall Meeting: Community Safety</h3>
+                    <p>Join us for an open discussion about community safety initiatives and neighborhood watch programs. Location: City Hall Auditorium</p>
+                    <div class="update-author">
+                        <strong>From: Sarah Davis</strong>
+                    </div>
+                    <div class="update-actions">
+                        <button class="btn-primary rsvp-btn">RSVP</button>
+                        <button class="btn-secondary share-btn">Share</button>
+                    </div>
+                </div>
+
+                <div class="update-item" data-type="announcements">
+                    <div class="update-header">
+                        <span class="update-type announcements">Announcement</span>
+                        <span class="update-date">2 days ago</span>
+                    </div>
+                    <h3>Road Maintenance Schedule</h3>
+                    <p>Main Street will undergo scheduled maintenance from March 15-20. Alternative routes and traffic updates will be posted daily.</p>
+                    <div class="update-author">
+                        <strong>From: Department of Public Works</strong>
+                    </div>
+                    <div class="update-actions">
+                        <button class="btn-secondary save-btn">📌 Save</button>
+                        <button class="btn-secondary share-btn">Share</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="content-section">
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSIjNjY2NiIvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjAgNzBjMC0xNiAxMy00MyAzMC00M3MzMCAyNyAzMCA0MyIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" alt="User Avatar">
+                        <button class="change-avatar-btn">Change Photo</button>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">John Doe</h3>
+                        <p id="profileRole">Citizen</p>
+                        <p id="profileLocation">Springfield, IL</p>
+                        <p id="profileMember">Member since: January 2024</p>
+                    </div>
+                </div>
+
+                <div class="profile-main">
+                    <div class="profile-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="activity">My Activity</button>
+                        <button class="tab-btn" data-tab="settings">Settings</button>
+                    </div>
+
+                    <div id="overview" class="tab-content active">
+                        <div class="profile-stats">
+                            <div class="stat-card">
+                                <h4>Issues Reported</h4>
+                                <span class="stat-value">12</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Issues Supported</h4>
+                                <span class="stat-value">67</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Comments Made</h4>
+                                <span class="stat-value">143</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Representatives Followed</h4>
+                                <span class="stat-value">8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="activity" class="tab-content">
+                        <div class="activity-history">
+                            <h4>Recent Activity</h4>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <span class="activity-date">March 10, 2024</span>
+                                    <span class="activity-desc">Reported issue: Street lighting on Oak Avenue</span>
+                                </div>
+                                <div class="activity-item">
+                                    <span class="activity-date">March 8, 2024</span>
+                                    <span class="activity-desc">Commented on healthcare accessibility issue</span>
+                                </div>
+                                <div class="activity-item">
+                                    <span class="activity-date">March 5, 2024</span>
+                                    <span class="activity-desc">Supported public transportation initiative</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="settings" class="tab-content">
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label for="settingsName">Full Name:</label>
+                                <input type="text" id="settingsName" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsEmail">Email:</label>
+                                <input type="email" id="settingsEmail" value="john.doe@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsLocation">Location:</label>
+                                <input type="text" id="settingsLocation" value="Springfield, IL">
+                            </div>
+                            <div class="form-group">
+                                <label for="notifications">Email Notifications:</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" checked> Issue updates</label>
+                                    <label><input type="checkbox" checked> Representative responses</label>
+                                    <label><input type="checkbox"> Weekly digest</label>
+                                    <label><input type="checkbox"> Event reminders</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Report Issue Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeReport">&times;</span>
+            <h2>Report New Issue</h2>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="issueTitle">Issue Title:</label>
+                    <input type="text" id="issueTitle" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="issueCategory">Category:</label>
+                    <select id="issueCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="infrastructure">Infrastructure</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="environment">Environment</option>
+                        <option value="safety">Public Safety</option>
+                        <option value="transport">Transportation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueDescription">Description:</label>
+                    <textarea id="issueDescription" required maxlength="500" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="issueLocation">Location:</label>
+                    <input type="text" id="issueLocation" placeholder="Street address or landmark">
+                </div>
+                <div class="form-group">
+                    <label for="issueImage">Upload Image (optional):</label>
+                    <input type="file" id="issueImage" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="issueUrgent">
+                        Mark as urgent
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelReport">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Issue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
